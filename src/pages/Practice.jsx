@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import AirCanvas from "../components/AirCanvas";
-import Confetti from "../components/Confetti";
 import GestureHelp from "../components/GestureHelp";
 import { isCorrect, loadModel, recognize } from "../lib/recognize";
 
@@ -24,8 +23,7 @@ export default function Practice() {
   const [showGuide, setShowGuide] = useState(true);
   const [checking, setChecking] = useState(false);
   const [finished, setFinished] = useState(false);
-  const [celebrations, setCelebrations] = useState(0);
-  const [stars, setStars] = useState(() => Number(localStorage.getItem("airdraw-stars") || 0));
+  const [score, setScore] = useState(() => Number(localStorage.getItem("airdraw-score") || 0));
   const [modelReady, setModelReady] = useState(false);
 
   const level = LEVELS[levelKey];
@@ -51,11 +49,10 @@ export default function Practice() {
     startItem(levelKey, (itemIndex + 1) % level.items.length);
   }
 
-  function addStar() {
-    const total = stars + 1;
-    setStars(total);
-    localStorage.setItem("airdraw-stars", String(total));
-    setCelebrations((n) => n + 1);
+  function countCorrect() {
+    const total = score + 1;
+    setScore(total);
+    localStorage.setItem("airdraw-score", String(total));
   }
 
   async function check() {
@@ -69,7 +66,7 @@ export default function Practice() {
     setChecking(false);
 
     if (isCorrect(guesses, target)) {
-      addStar();
+      countCorrect();
       setStrokes([]);
       setMisses(0);
       if (letterIndex + 1 < item.length) {
@@ -77,7 +74,7 @@ export default function Practice() {
         setMessage({ tone: "good", text: `Yes, that's ${target}! Now write ${item[letterIndex + 1]}.` });
       } else {
         setFinished(true);
-        setMessage({ tone: "good", text: item.length > 1 ? `You wrote ${item}! 🎉` : `Great job, that's ${target}! 🎉` });
+        setMessage({ tone: "good", text: item.length > 1 ? `You wrote ${item}.` : `Correct, that's ${target}.` });
       }
     } else {
       // After two tries, switch the tracing guide on to help.
@@ -98,7 +95,7 @@ export default function Practice() {
             </button>
           ))}
         </div>
-        <div className="stars" title="Stars you have earned">⭐ {stars}</div>
+        <div className="score">{score} correct</div>
       </div>
 
       <div className="workspace">
@@ -116,15 +113,15 @@ export default function Practice() {
 
           <div className="buttons">
             {finished ? (
-              <button className="btn btn-big btn-go pulse" onClick={next}>Next ➜</button>
+              <button className="btn btn-big btn-go" onClick={next}>Next</button>
             ) : (
               <button className="btn btn-big btn-go" onClick={check} disabled={checking || !modelReady}>
-                {!modelReady ? "Getting ready…" : checking ? "Checking…" : "✔ Check"}
+                {!modelReady ? "Getting ready…" : checking ? "Checking…" : "Check"}
               </button>
             )}
             <div className="btn-row">
-              <button className="btn" onClick={() => setStrokes([])}>🧽 Clear</button>
-              <button className="btn" onClick={next}>Skip ⏭</button>
+              <button className="btn" onClick={() => setStrokes([])}>Clear</button>
+              <button className="btn" onClick={next}>Skip</button>
             </div>
             <label className="switch">
               <input type="checkbox" checked={showGuide} onChange={(e) => setShowGuide(e.target.checked)} />
@@ -136,8 +133,7 @@ export default function Practice() {
         </section>
 
         <section className="stage">
-          <AirCanvas strokes={strokes} onChange={setStrokes} color="#ffd93d" size={16} guide={showGuide && !finished ? target : null} />
-          {celebrations > 0 && <Confetti key={celebrations} />}
+          <AirCanvas strokes={strokes} onChange={setStrokes} color="#ffffff" size={16} guide={showGuide && !finished ? target : null} />
         </section>
       </div>
     </div>

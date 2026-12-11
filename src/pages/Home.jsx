@@ -4,29 +4,24 @@ import GestureHelp from "../components/GestureHelp";
 export default function Home() {
   return (
     <div className="page home">
-      <h1>
-        Draw in the <span className="wiggle">air</span> ✨
-      </h1>
-      <p className="lead">Use your finger and a webcam. No pen, no paper.</p>
+      <h1>Write and draw in the air</h1>
+      <p className="lead">Use your finger in front of a webcam. A mouse or touch screen works too.</p>
 
       <div className="choices">
-        <Link to="/practice" className="choice choice-practice">
-          <span className="choice-icon">✏️</span>
+        <Link to="/practice" className="choice">
           <h2>Practice writing</h2>
-          <p>Write letters, numbers and short words one at a time. Trace the guide, then press Check.</p>
-          <span className="choice-go">Start practice →</span>
+          <p>Letters, numbers and short words, one at a time. Trace the guide, then press Check.</p>
+          <span className="choice-go">Start practice</span>
         </Link>
-        <Link to="/draw" className="choice choice-draw">
-          <span className="choice-icon">🎨</span>
+        <Link to="/draw" className="choice">
           <h2>Free draw</h2>
-          <p>Draw anything you like with bright colours. Save it or download it.</p>
-          <span className="choice-go">Start drawing →</span>
+          <p>Draw anything with different colours and brush sizes. Download or save it.</p>
+          <span className="choice-go">Start drawing</span>
         </Link>
       </div>
 
-      <h3 className="how-title">How to use your hand</h3>
+      <h3>Hand signs</h3>
       <GestureHelp />
-      <p className="hint">No camera? You can also draw with a mouse or by touching the screen.</p>
     </div>
   );
 }

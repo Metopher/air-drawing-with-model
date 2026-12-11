@@ -92,8 +92,8 @@ export default function AirCanvas({ strokes, onChange, color = "#2563eb", size =
     ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
     if (guide) {
       // A faint letter to trace over.
-      ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
-      ctx.font = "600 440px Fredoka, sans-serif";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
+      ctx.font = "500 440px Lexend, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(guide, CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 + 20);
@@ -127,9 +127,9 @@ export default function AirCanvas({ strokes, onChange, color = "#2563eb", size =
 
       {status !== "ready" && (
         <div className="camera-message">
-          {status === "loading" && <p>📷 Starting the camera…</p>}
-          {status === "denied" && <p>📷 The camera is blocked. You can still draw with your mouse or finger on the screen.</p>}
-          {status === "error" && <p>📷 Camera or hand tracking didn't start. You can still draw with your mouse or finger.</p>}
+          {status === "loading" && <p>Starting the camera…</p>}
+          {status === "denied" && <p>The camera is blocked. You can still draw with your mouse or finger on the screen.</p>}
+          {status === "error" && <p>Camera or hand tracking didn't start. You can still draw with your mouse or finger.</p>}
         </div>
       )}
     </div>

@@ -2,7 +2,7 @@
 
 Draw and write in the air with your finger and a webcam.
 
-- **Practice**: write letters, numbers and short words one at a time, made for people with dysgraphia. A faint guide can be traced, a handwriting model checks each letter, and every correct letter earns a star.
+- **Practice**: write letters, numbers and short words one at a time, made for people with dysgraphia. A faint guide can be traced, a handwriting model checks each letter, and the page keeps count of correct letters.
 - **Free draw**: draw anything with colours and brush sizes, then download it or save it to your gallery.
 
 You can also draw with a mouse or touch screen if there is no camera.

@@ -7,13 +7,13 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <NavLink to="/" className="logo">
-        <span className="logo-mark">☝️</span> AirDraw
+        AirDraw
       </NavLink>
       <div className="nav-links">
-        <NavLink to="/practice">✏️ Practice</NavLink>
-        <NavLink to="/draw">🎨 Draw</NavLink>
-        <NavLink to="/gallery">🖼️ Gallery</NavLink>
-        <NavLink to="/account">{user ? `🙂 ${user.name}` : "🔑 Sign in"}</NavLink>
+        <NavLink to="/practice">Practice</NavLink>
+        <NavLink to="/draw">Draw</NavLink>
+        <NavLink to="/gallery">Gallery</NavLink>
+        <NavLink to="/account">{user ? user.name : "Sign in"}</NavLink>
       </div>
     </nav>
   );

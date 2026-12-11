@@ -37,7 +37,7 @@ export default function Account() {
   if (user) {
     return (
       <div className="page notice">
-        <p>Hi <b>{user.name}</b> 👋 You're signed in as {user.email}.</p>
+        <p>Signed in as <b>{user.name}</b> ({user.email})</p>
         <button className="btn" onClick={signOut}>Sign out</button>
       </div>
     );
@@ -46,7 +46,7 @@ export default function Account() {
   return (
     <div className="page auth">
       <form className="card" onSubmit={submit}>
-        <h1>{mode === "signin" ? "Welcome back 👋" : "Make an account ✨"}</h1>
+        <h1>{mode === "signin" ? "Sign in" : "Create an account"}</h1>
         {mode === "signup" && <input name="name" placeholder="Your name" value={form.name} onChange={update} required />}
         <input name="email" type="email" placeholder="Email" value={form.email} onChange={update} required />
         <input name="password" type="password" placeholder="Password (6 or more letters)" minLength={6} value={form.password} onChange={update} required />

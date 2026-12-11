@@ -22,21 +22,21 @@ export default function Gallery() {
     }
   }
 
-  if (!user) return <Notice text="Sign in to see your saved drawings." link={{ to: "/account", label: "🔑 Sign in" }} />;
+  if (!user) return <Notice text="Sign in to see your saved drawings." link={{ to: "/account", label: "Sign in" }} />;
 
   return (
     <div className="page">
-      <h1>🖼️ My drawings</h1>
+      <h1>My drawings</h1>
       {error && <p className="message message-try">{error}</p>}
       {drawings === null && !error && <p className="loading">Loading…</p>}
-      {drawings?.length === 0 && <Notice text="Nothing saved yet." link={{ to: "/draw", label: "🎨 Start drawing" }} />}
+      {drawings?.length === 0 && <Notice text="Nothing saved yet." link={{ to: "/draw", label: "Start drawing" }} />}
       <div className="gallery">
         {drawings?.map((d) => (
           <figure key={d.id} className="gallery-item">
             <img src={api.imageUrl(d.id)} alt={d.title} />
             <figcaption>
               {new Date(d.created_at).toLocaleDateString()}
-              <button className="btn btn-small" onClick={() => remove(d)}>🗑️</button>
+              <button className="btn btn-small" onClick={() => remove(d)}>Delete</button>
             </figcaption>
           </figure>
         ))}

@@ -33,7 +33,7 @@ export default function Draw() {
     setNote("Saving…");
     try {
       await api.saveDrawing(await strokesToBlob(strokes));
-      setNote("Saved to your gallery! 🖼️");
+      setNote("Saved to your gallery.");
     } catch (err) {
       setNote(`Couldn't save: ${err.message}`);
     }
@@ -69,15 +69,15 @@ export default function Draw() {
           </div>
 
           <div className="btn-row">
-            <button className="btn" onClick={() => setStrokes(strokes.slice(0, -1))} disabled={empty}>↩️ Undo</button>
-            <button className="btn" onClick={() => setStrokes([])} disabled={empty}>🧽 Clear</button>
+            <button className="btn" onClick={() => setStrokes(strokes.slice(0, -1))} disabled={empty}>Undo</button>
+            <button className="btn" onClick={() => setStrokes([])} disabled={empty}>Clear</button>
           </div>
           <div className="btn-row">
-            <button className="btn" onClick={download} disabled={empty}>⬇️ Download</button>
+            <button className="btn" onClick={download} disabled={empty}>Download</button>
             {user ? (
-              <button className="btn btn-go" onClick={save} disabled={empty}>💾 Save</button>
+              <button className="btn btn-go" onClick={save} disabled={empty}>Save</button>
             ) : (
-              <Link className="btn" to="/account">🔑 Sign in to save</Link>
+              <Link className="btn" to="/account">Sign in</Link>
             )}
           </div>
           {note && <p className="message message-info">{note}</p>}
