@@ -1,70 +1,32 @@
 import { Link } from "react-router-dom";
-import { Move, Layers, Share2, ArrowRight } from "lucide-react";
+import GestureHelp from "../components/GestureHelp";
 
-const Home = () => {
-    return (
-        <div>
-            {/* Hero Section */}
-            <section className="hero">
-                <div className="container">
-                    <h1 className="text-4xl font-bold" style={{ marginBottom: "1rem", fontSize: "3.5rem" }}>
-                        Draw in the <span className="text-accent">Air</span>
-                    </h1>
-                    <p className="text-secondary" style={{ fontSize: "1.25rem", maxWidth: "600px", margin: "0 auto 2rem" }}>
-                        Unleash your creativity with our futuristic hand-tracking technology.
-                        No mouse, no tablet—just your hands and the air.
-                    </p>
-                    <div style={{ display: "flex", gap: "1rem", justifyContent: "center" }}>
-                        <Link to="/draw" className="btn btn-primary" style={{ fontSize: "1.1rem", padding: "1rem 2rem" }}>
-                            Start Drawing <ArrowRight size={20} />
-                        </Link>
-                        <Link to="/learn" className="btn btn-outline" style={{ fontSize: "1.1rem", padding: "1rem 2rem" }}>
-                            Learn to Write
-                        </Link>
-                    </div>
-                </div>
-            </section>
+export default function Home() {
+  return (
+    <div className="page home">
+      <h1>
+        Draw in the <span className="wiggle">air</span> ✨
+      </h1>
+      <p className="lead">Use your finger and a webcam. No pen, no paper.</p>
 
-            {/* Features Section */}
-            <section className="container" style={{ padding: "4rem 1rem" }}>
-                <h2 className="text-2xl font-bold text-center" style={{ marginBottom: "3rem" }}>
-                    Experience the Future of Art
-                </h2>
+      <div className="choices">
+        <Link to="/practice" className="choice choice-practice">
+          <span className="choice-icon">✏️</span>
+          <h2>Practice writing</h2>
+          <p>Write letters, numbers and short words one at a time. Trace the guide, then press Check.</p>
+          <span className="choice-go">Start practice →</span>
+        </Link>
+        <Link to="/draw" className="choice choice-draw">
+          <span className="choice-icon">🎨</span>
+          <h2>Free draw</h2>
+          <p>Draw anything you like with bright colours. Save it or download it.</p>
+          <span className="choice-go">Start drawing →</span>
+        </Link>
+      </div>
 
-                <div className="feature-grid">
-                    <div className="card">
-                        <div className="text-accent" style={{ marginBottom: "1rem" }}>
-                            <Move size={40} />
-                        </div>
-                        <h3 className="text-xl font-bold" style={{ marginBottom: "0.5rem" }}>Hand Tracking</h3>
-                        <p className="text-secondary">
-                            Precise finger tracking lets you draw naturally in mid-air using just your webcam.
-                        </p>
-                    </div>
-
-                    <div className="card">
-                        <div className="text-accent" style={{ marginBottom: "1rem" }}>
-                            <Layers size={40} />
-                        </div>
-                        <h3 className="text-xl font-bold" style={{ marginBottom: "0.5rem" }}>Virtual Canvas</h3>
-                        <p className="text-secondary">
-                            Your screen becomes a digital canvas. Draw, erase, and create without limits.
-                        </p>
-                    </div>
-
-                    <div className="card">
-                        <div className="text-accent" style={{ marginBottom: "1rem" }}>
-                            <Share2 size={40} />
-                        </div>
-                        <h3 className="text-xl font-bold" style={{ marginBottom: "0.5rem" }}>Save & Share</h3>
-                        <p className="text-secondary">
-                            Save your masterpieces and share them with the world instantly.
-                        </p>
-                    </div>
-                </div>
-            </section>
-        </div>
-    );
-};
-
-export default Home;
+      <h3 className="how-title">How to use your hand</h3>
+      <GestureHelp />
+      <p className="hint">No camera? You can also draw with a mouse or by touching the screen.</p>
+    </div>
+  );
+}

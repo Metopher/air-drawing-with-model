@@ -1,82 +1,56 @@
 import { useEffect, useState } from "react";
-import { supabase } from "../supabaseClient";
-import { Trash2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useUser } from "../hooks/useUser";
+import { deleteDrawing, hasSupabase, listDrawings } from "../lib/supabase";
 
-const Gallery = () => {
-    const [drawings, setDrawings] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [user, setUser] = useState(null);
+export default function Gallery() {
+  const user = useUser();
+  const [drawings, setDrawings] = useState(null); // null while loading
+  const [error, setError] = useState("");
 
-    useEffect(() => {
-        const fetchDrawings = async () => {
-            const { data: { user } } = await supabase.auth.getUser();
-            setUser(user);
+  useEffect(() => {
+    if (user) listDrawings(user).then(setDrawings).catch((err) => setError(err.message));
+  }, [user]);
 
-            if (user) {
-                const { data, error } = await supabase
-                    .from("drawings")
-                    .select("*")
-                    .order("created_at", { ascending: false });
+  async function remove(drawing) {
+    if (!confirm("Delete this drawing?")) return;
+    try {
+      await deleteDrawing(drawing);
+      setDrawings(drawings.filter((d) => d.id !== drawing.id));
+    } catch (err) {
+      setError(err.message);
+    }
+  }
 
-                if (!error) setDrawings(data);
-            }
-            setLoading(false);
-        };
+  if (!hasSupabase) return <Notice text="The gallery needs Supabase. Add your keys to the .env file." />;
+  if (!user) return <Notice text="Sign in to see your saved drawings." link={{ to: "/account", label: "🔑 Sign in" }} />;
 
-        fetchDrawings();
-    }, []);
+  return (
+    <div className="page">
+      <h1>🖼️ My drawings</h1>
+      {error && <p className="message message-try">{error}</p>}
+      {drawings === null && <p className="loading">Loading…</p>}
+      {drawings?.length === 0 && <Notice text="Nothing saved yet." link={{ to: "/draw", label: "🎨 Start drawing" }} />}
+      <div className="gallery">
+        {drawings?.map((d) => (
+          <figure key={d.id} className="gallery-item">
+            <img src={d.image_url} alt={d.title} />
+            <figcaption>
+              {new Date(d.created_at).toLocaleDateString()}
+              <button className="btn btn-small" onClick={() => remove(d)}>🗑️</button>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
 
-    const deleteDrawing = async (id) => {
-        const { error } = await supabase.from("drawings").delete().eq("id", id);
-        if (!error) {
-            setDrawings(drawings.filter((d) => d.id !== id));
-        }
-    };
-
-    if (loading) return <div className="text-center" style={{ padding: "4rem" }}>Loading...</div>;
-
-    if (!user) return (
-        <div className="text-center" style={{ padding: "4rem" }}>
-            <h2 className="text-2xl font-bold">Please Sign In</h2>
-            <p className="text-secondary">You need to be logged in to view your gallery.</p>
-        </div>
-    );
-
-    return (
-        <div className="container" style={{ padding: "4rem 1rem" }}>
-            <h2 className="text-2xl font-bold text-center" style={{ marginBottom: "3rem" }}>
-                Your Gallery
-            </h2>
-
-            {drawings.length === 0 ? (
-                <p className="text-center text-secondary">No drawings yet. Go create some!</p>
-            ) : (
-                <div className="feature-grid">
-                    {drawings.map((drawing) => (
-                        <div key={drawing.id} className="card" style={{ padding: "1rem" }}>
-                            <img
-                                src={drawing.image_url}
-                                alt="Drawing"
-                                style={{ width: "100%", borderRadius: "0.5rem", marginBottom: "1rem", backgroundColor: "white" }}
-                            />
-                            <div className="flex justify-between items-center">
-                                <span className="text-secondary" style={{ fontSize: "0.8rem" }}>
-                                    {new Date(drawing.created_at).toLocaleDateString()}
-                                </span>
-                                <button
-                                    onClick={() => deleteDrawing(drawing.id)}
-                                    className="btn btn-outline"
-                                    style={{ padding: "0.25rem 0.5rem", fontSize: "0.8rem", color: "var(--danger)", borderColor: "var(--danger)" }}
-                                >
-                                    <Trash2 size={14} />
-                                </button>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            )}
-        </div>
-    );
-};
-
-export default Gallery;
+function Notice({ text, link }) {
+  return (
+    <div className="page notice">
+      <p>{text}</p>
+      {link && <Link className="btn btn-go" to={link.to}>{link.label}</Link>}
+    </div>
+  );
+}
