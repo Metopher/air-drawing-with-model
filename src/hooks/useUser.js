@@ -1,16 +1,7 @@
-import { useEffect, useState } from "react";
-import { supabase } from "../lib/supabase";
+import { createContext, useContext } from "react";
 
-/** The signed-in Supabase user, or null. Updates on sign in and sign out. */
-export function useUser() {
-  const [user, setUser] = useState(null);
+// Shares the signed-in user with every page. Filled in by <UserProvider>.
+export const UserContext = createContext(null);
 
-  useEffect(() => {
-    if (!supabase) return;
-    supabase.auth.getUser().then(({ data }) => setUser(data.user));
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => setUser(session?.user ?? null));
-    return () => data.subscription.unsubscribe();
-  }, []);
-
-  return user;
-}
+/** Returns { user, setUser }. `user` is null when nobody is signed in. */
+export const useUser = () => useContext(UserContext);

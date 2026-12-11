@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../hooks/useUser";
-import { hasSupabase, supabase } from "../lib/supabase";
+import { api } from "../lib/api";
 
 export default function Account() {
-  const user = useUser();
+  const { user, setUser } = useUser();
   const navigate = useNavigate();
   const [mode, setMode] = useState("signin"); // or "signup"
   const [form, setForm] = useState({ name: "", email: "", password: "" });
@@ -17,25 +17,28 @@ export default function Account() {
     e.preventDefault();
     setBusy(true);
     setMessage("");
-    const { email, password, name } = form;
-    const { data, error } =
-      mode === "signin"
-        ? await supabase.auth.signInWithPassword({ email, password })
-        : await supabase.auth.signUp({ email, password, options: { data: { full_name: name } } });
-    setBusy(false);
-
-    if (error) setMessage(error.message);
-    else if (!data.session) setMessage("Check your email to confirm your account, then sign in.");
-    else navigate("/");
+    try {
+      const { name, email, password } = form;
+      const signedIn = mode === "signin" ? await api.signIn(email, password) : await api.signUp(name, email, password);
+      setUser(signedIn);
+      navigate("/");
+    } catch (err) {
+      setMessage(err.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
-  if (!hasSupabase) return <div className="page notice"><p>Accounts need Supabase. Add your keys to the .env file.</p></div>;
+  async function signOut() {
+    await api.signOut();
+    setUser(null);
+  }
 
   if (user) {
     return (
       <div className="page notice">
-        <p>Signed in as <b>{user.email}</b></p>
-        <button className="btn" onClick={() => supabase.auth.signOut()}>👋 Sign out</button>
+        <p>Hi <b>{user.name}</b> 👋 You're signed in as {user.email}.</p>
+        <button className="btn" onClick={signOut}>Sign out</button>
       </div>
     );
   }
@@ -46,8 +49,8 @@ export default function Account() {
         <h1>{mode === "signin" ? "Welcome back 👋" : "Make an account ✨"}</h1>
         {mode === "signup" && <input name="name" placeholder="Your name" value={form.name} onChange={update} required />}
         <input name="email" type="email" placeholder="Email" value={form.email} onChange={update} required />
-        <input name="password" type="password" placeholder="Password" minLength={6} value={form.password} onChange={update} required />
-        {message && <p className="message message-info">{message}</p>}
+        <input name="password" type="password" placeholder="Password (6 or more letters)" minLength={6} value={form.password} onChange={update} required />
+        {message && <p className="message message-try">{message}</p>}
         <button className="btn btn-big btn-go" disabled={busy}>
           {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Sign up"}
         </button>

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import AirCanvas from "../components/AirCanvas";
 import GestureHelp from "../components/GestureHelp";
 import { useUser } from "../hooks/useUser";
-import { hasSupabase, saveDrawing } from "../lib/supabase";
+import { api } from "../lib/api";
 import { strokesToBlob } from "../lib/strokes";
 
 const COLORS = ["#ff6b6b", "#ff9f43", "#ffd93d", "#6bcb77", "#4d96ff", "#c77dff", "#ffffff", "#222222"];
@@ -14,7 +14,7 @@ const SIZES = [
 ];
 
 export default function Draw() {
-  const user = useUser();
+  const { user } = useUser();
   const [strokes, setStrokes] = useState([]);
   const [color, setColor] = useState(COLORS[4]);
   const [size, setSize] = useState(SIZES[1].width);
@@ -32,7 +32,7 @@ export default function Draw() {
   async function save() {
     setNote("Saving…");
     try {
-      await saveDrawing(user, await strokesToBlob(strokes));
+      await api.saveDrawing(await strokesToBlob(strokes));
       setNote("Saved to your gallery! 🖼️");
     } catch (err) {
       setNote(`Couldn't save: ${err.message}`);
@@ -74,12 +74,11 @@ export default function Draw() {
           </div>
           <div className="btn-row">
             <button className="btn" onClick={download} disabled={empty}>⬇️ Download</button>
-            {hasSupabase &&
-              (user ? (
-                <button className="btn btn-go" onClick={save} disabled={empty}>💾 Save</button>
-              ) : (
-                <Link className="btn" to="/account">🔑 Sign in to save</Link>
-              ))}
+            {user ? (
+              <button className="btn btn-go" onClick={save} disabled={empty}>💾 Save</button>
+            ) : (
+              <Link className="btn" to="/account">🔑 Sign in to save</Link>
+            )}
           </div>
           {note && <p className="message message-info">{note}</p>}
 
